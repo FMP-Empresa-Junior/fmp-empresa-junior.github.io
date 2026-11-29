@@ -1,0 +1,1080 @@
+/* =========================================================
+   FMP Empresa Júnior — estilos
+   Paleta tirada da logo: azul-marinho #213266, branco e grafite.
+   Tipografia (v2): Hanken Grotesk em peso médio/semibold, com espaçamento justo nos títulos.
+   Newsreader só aparece no "Empresa Júnior" do rodapé, ecoando a logo.
+   Versão anterior (Archivo extra-pesada + serifa leve) está em ../site-fmp-backup-visual-v1/
+   ========================================================= */
+
+:root {
+  --navy: #213266;      /* azul da logo */
+  --navy-2: #3A4F94;    /* tom mais claro, para hover e destaques */
+  --ink: #0F1736;       /* azul-marinho profundo, para rodapé */
+  --tint: #E6E9F4;      /* azul 10%, para fundos suaves */
+  --paper: #F6F7FB;     /* branco levemente azulado */
+  --white: #FFFFFF;
+  --graphite: #1E1F24;  /* cor do texto "Empresa Júnior" na logo */
+  --line: rgba(33, 50, 102, .18);
+  --on-dark-soft: #C9D2F0;
+
+  --display: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --gutter: clamp(16px, 4vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--graphite);
+  font: 400 1.0625rem/1.6 var(--display);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, p, ul { margin-top: 0; }
+
+:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: #fff; }
+
+.skip {
+  position: absolute; left: -999px; top: 8px; z-index: 100;
+  background: var(--navy); color: #fff; padding: 8px 14px;
+}
+.skip:focus { left: 8px; }
+
+/* ---------- Estrutura ---------- */
+.wrap { max-width: 1200px; margin: 0 auto; }
+.section { padding: clamp(56px, 9vw, 120px) var(--gutter); }
+.section.alt { background: var(--white); }
+.section.dark { background: var(--ink); }
+.on-dark { color: #fff; }
+
+/* ---------- Tipografia ---------- */
+.display {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1;
+  margin-bottom: 0;
+}
+.h1 { font-size: clamp(2.3rem, 6vw, 4.75rem); }
+.h2 { font-size: clamp(1.8rem, 4vw, 3.2rem); margin-bottom: 24px; color: var(--navy); }
+.on-dark .h2 { color: #fff; }
+
+.lede {
+  font: 400 clamp(1.2rem, 2.2vw, 1.65rem)/1.45 var(--display);
+  max-width: 40ch;
+  margin: 28px 0 0;
+}
+.on-dark .lede { color: var(--on-dark-soft); }
+
+.eyebrow {
+  display: flex; align-items: center; gap: .7em;
+  margin: 0 0 18px;
+  font: 600 .95rem/1 var(--display);
+  color: var(--navy-2);
+}
+.on-dark .eyebrow { color: var(--on-dark-soft); }
+
+.prose { max-width: 62ch; }
+.prose p { margin-bottom: 1.1em; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .6em;
+  padding: 14px 22px;
+  font: 600 .95rem/1.2 var(--display);
+  text-decoration: none;
+  border: 2px solid var(--navy); border-radius: 999px;
+  background: var(--navy); color: #fff;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: #fff; color: var(--navy); }
+.btn.ghost { background: transparent; color: var(--navy); }
+.btn.ghost:hover { background: var(--navy); color: #fff; }
+.on-dark .btn { background: #fff; color: var(--navy); border-color: #fff; }
+.on-dark .btn:hover { background: transparent; color: #fff; }
+.on-dark .btn.ghost { background: transparent; color: #fff; }
+.on-dark .btn.ghost:hover { background: #fff; color: var(--navy); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+}
+/* Duas camadas atrás do menu: a barra cheia no topo da página e, ao rolar (classe is-scrolled),
+   uma pílula flutuante com vidro fosco. Efeito inspirado no cabeçalho da Asimov (medido: desce 12px,
+   margens de 24px, borda fina, blur de 24px, 0,3s). */
+.site-header::before, .site-header::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  transition: opacity .25s cubic-bezier(.16, 1, .3, 1),
+              top .3s cubic-bezier(.77, 0, .175, 1), bottom .3s cubic-bezier(.77, 0, .175, 1),
+              left .3s cubic-bezier(.77, 0, .175, 1), right .3s cubic-bezier(.77, 0, .175, 1),
+              border-radius .3s cubic-bezier(.77, 0, .175, 1);
+}
+.site-header::before {
+  inset: 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.site-header::after {
+  top: 0; bottom: 0; left: 0; right: 0; opacity: 0; border-radius: 0;
+  background: rgba(255, 255, 255, .94);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 36px rgba(15, 23, 54, .16);
+}
+.site-header.is-scrolled::before { opacity: 0; }
+.site-header.is-scrolled::after {
+  opacity: 1; top: 8px; bottom: -8px;
+  left: clamp(8px, 2vw, 24px); right: clamp(8px, 2vw, 24px);
+  border-radius: 999px;
+}
+.site-header .bar {
+  /* mesma largura útil do conteúdo (1200px + a margem lateral), para o logo alinhar com o texto abaixo */
+  max-width: calc(1200px + 2 * var(--gutter)); margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: flex; align-items: center; gap: 24px;
+  transition: transform .3s cubic-bezier(.77, 0, .175, 1);
+}
+.site-header.is-scrolled .bar { transform: translateY(8px); }
+.brand { display: block; transition: transform .3s cubic-bezier(.77, 0, .175, 1); }
+.site-header.is-scrolled .brand { transform: translateX(12px); }
+.brand img { height: 44px; width: auto; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.nav a {
+  padding: 10px 12px;
+  text-decoration: none;
+  font-weight: 600; font-size: 1.05rem;
+  color: var(--navy);
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-color: var(--navy-2); }
+.nav a[aria-current="page"] { border-color: var(--navy); }
+.nav a.btn { margin-left: 8px; padding: 10px 18px; color: #fff; border: 2px solid var(--navy); }
+.nav a.btn:hover { color: var(--navy); }
+
+.menu-btn {
+  display: none; margin-left: auto;
+  background: none; border: 2px solid var(--navy); border-radius: 999px; color: var(--navy);
+  padding: 8px 16px;
+  font: 600 .9rem/1 var(--display);
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .menu-btn { display: block; }
+  .nav {
+    display: none; margin: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: #fff; padding: 8px var(--gutter) 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav[data-open="true"] { display: flex; }
+  .site-header.is-scrolled .nav {
+    top: calc(100% + 6px); left: 12px; right: 12px;
+    border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: 0 12px 36px rgba(15, 23, 54, .16);
+  }
+  .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav a.btn { margin: 16px 0 0; justify-content: center; }
+}
+
+/* ---------- Hero (página inicial) ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--navy);
+  padding: clamp(32px, 4.5vw, 56px) var(--gutter) clamp(32px, 4vw, 56px);
+}
+.hero .wrap { position: relative; z-index: 1; }
+.hero .h1 { max-width: none; }
+.hero .lede { max-width: 64ch; margin-top: 20px; }
+
+/* Linha logo abaixo do menu: o rótulo e, em seguida, os dois botões (sobe a ilustração) */
+.hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-bottom: 26px; }
+.hero-top .eyebrow {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.6vw, 1.85rem); line-height: 1; letter-spacing: -.02em;  /* grande, na altura dos botões */
+}
+.hero-top .btn-row { margin-top: 0; gap: 10px; }
+.hero-top .btn { padding: 10px 20px; }
+
+/* Imagem larga no fim da faixa azul (aparece quando SITE.heroImagem estiver preenchido) */
+.hero-image { margin-top: clamp(40px, 6vw, 80px); }
+.hero-image img {
+  width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 35%;
+}
+@media (max-width: 640px) {
+  .hero-image img { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- Cabeçalho de páginas internas ---------- */
+.page-head {
+  background: var(--navy);
+  padding: clamp(56px, 9vw, 112px) var(--gutter) clamp(48px, 7vw, 88px);
+}
+.page-head .h1 { font-size: clamp(2rem, 5vw, 4rem); max-width: 18ch; }
+
+/* ---------- Lista de soluções ---------- */
+.rows { border-top: 2px solid var(--navy); }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto;
+  gap: 24px; align-items: baseline;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: background .2s, padding-left .2s;
+}
+.row:hover { background: var(--tint); padding-left: 14px; }
+.row h3 {
+  margin: 0; color: var(--navy);
+  font: 600 clamp(1.3rem, 2.4vw, 1.9rem)/1.1 var(--display);
+}
+.row p { margin: 0; }
+.row .go { font-weight: 700; color: var(--navy); padding-right: 8px; }
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr; gap: 8px; }
+  .row .go { display: none; }
+}
+
+/* ---------- Sequência (como trabalhamos) ---------- */
+.steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  counter-reset: etapa; margin-top: 48px;
+}
+.step {
+  counter-increment: etapa;
+  padding: 0 24px 0 20px;
+  border-left: 1px solid rgba(255, 255, 255, .25);
+}
+.step::before {
+  content: counter(etapa);
+  display: block; margin-bottom: 20px;
+  font: 600 4rem/1 var(--display);
+  color: #FFA51E; /* âmbar claro: números das etapas, legíveis sobre o azul escuro (15/11/2026) */
+}
+.step h3 {
+  margin-bottom: 8px;
+  font: 600 1.35rem/1.2 var(--display);
+}
+.step p { margin: 0; color: var(--on-dark-soft); }
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+}
+@media (max-width: 520px) {
+  .steps { grid-template-columns: 1fr; }
+}
+
+/* ---------- Cartões (projetos, equipe, valores) ---------- */
+.grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.tile {
+  background: var(--white);
+  border: 1px solid var(--line); border-radius: 16px;
+  padding: 24px;
+}
+.section.alt .tile { background: var(--paper); }
+.tile h3 {
+  margin: 8px 0 12px; color: var(--navy);
+  font: 600 1.35rem/1.2 var(--display);
+}
+.tile p { margin-bottom: 12px; }
+.tag {
+  margin: 0;
+  font: 600 .75rem/1 var(--display);
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--navy-2);
+}
+.meta { font: 400 1.05rem/1.4 var(--display); color: #4a4f63; margin-bottom: 0 !important; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip {
+  padding: 8px 16px;
+  background: transparent; color: var(--navy);
+  border: 2px solid var(--navy); border-radius: 999px;
+  font: 600 .9rem/1.2 var(--display);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.chip:hover { background: var(--tint); }
+.chip[aria-pressed="true"]:hover { background: var(--navy-2); }
+
+.team { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 28px 20px; }
+.team { align-items: start; }
+.team-group + .team-group { margin-top: clamp(48px, 7vw, 88px); }
+.team-group h2 {
+  margin: 0 0 24px; padding-top: 14px; border-top: 2px solid var(--navy);
+  font: 600 clamp(1.4rem, 2.6vw, 2rem)/1.1 var(--display); letter-spacing: -.01em; color: var(--navy);
+}
+.tbd { margin: 0; font: 400 1.25rem/1.3 var(--display); color: #4a4f63; }
+.photo {
+  aspect-ratio: 1; margin-bottom: 14px; overflow: hidden; border-radius: 16px;
+  background: var(--tint);
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.photo.no-photo {
+  display: grid; place-items: center;
+  background: var(--navy); color: rgba(255, 255, 255, .92);
+  font: 600 clamp(2.4rem, 5vw, 3.4rem)/1 var(--display);
+}
+.person h3 { margin: 0; font: 600 1.1rem/1.25 var(--display); color: var(--navy); }
+.about { margin-top: 8px; }
+.about summary { cursor: pointer; font-weight: 700; font-size: .95rem; color: var(--navy); }
+.about p { margin: 10px 0 0; font-size: .95rem; line-height: 1.55; }
+
+/* Setor com uma pessoa só: foto à esquerda e o "Sobre" abrindo para a direita, até o fim da linha */
+.team.solo-grid { grid-template-columns: 1fr; }
+.person.solo {
+  display: grid; align-items: start;
+  grid-template-columns: minmax(150px, 240px) minmax(0, 1fr);
+  column-gap: clamp(20px, 4vw, 40px);
+}
+.person.solo .photo { grid-row: 1 / span 3; margin-bottom: 0; }
+.person.solo h3 { font-size: 1.35rem; }
+.person.solo .about { margin-top: 12px; }
+.person.solo .about p { max-width: none; font-size: 1rem; }
+@media (max-width: 640px) {
+  .person.solo { grid-template-columns: 1fr; }
+  .person.solo .photo { grid-row: auto; margin-bottom: 14px; } /* celular: foto na largura toda, igual à dos membros da Equipe */
+}
+
+.values { list-style: none; padding: 0; margin: 0; }
+.values li { display: flex; gap: .8em; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.values li::before {
+  content: ""; flex: none; margin-top: .55em;
+  width: 8px; height: 8px; background: var(--navy); transform: rotate(45deg);
+}
+.cols-3 { display: grid; gap: clamp(28px, 5vw, 64px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.cols-3 h3 { font: 600 1.4rem/1.2 var(--display); color: var(--navy); margin-bottom: 10px; }
+
+/* ---------- Sobre ---------- */
+.statement { margin: 0; max-width: 34ch; font: 400 clamp(1.4rem, 2.8vw, 2.1rem)/1.4 var(--display); color: var(--graphite); }
+.values.grid-values { display: grid; gap: 0 clamp(24px, 5vw, 64px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.values.grid-values li { font: 600 1.2rem/1.3 var(--display); color: var(--navy); padding: 18px 0; }
+.values.grid-values li::before { margin-top: .5em; }
+
+/* ---------- Radar de Gestão ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.result-count { margin: -8px 0 20px; font: 400 1.1rem/1.3 var(--display); }
+.news { border-top: 2px solid var(--navy); }
+.item {
+  display: grid; gap: 8px 40px;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  padding: 32px 0; border-bottom: 1px solid var(--line);
+}
+.item .when p { margin: 0 0 6px; }
+.item .when p:last-child { font: 400 1.1rem/1.3 var(--display); }
+.item h3 {
+  margin: 0 0 12px; color: var(--navy);
+  font: 600 clamp(1.3rem, 2.4vw, 1.8rem)/1.15 var(--display);
+}
+.item p { max-width: 68ch; margin-bottom: 12px; }
+.item .for { padding-left: 14px; border-left: 4px solid var(--navy); }
+.item .meta { font-size: 1rem; }
+.src { font-weight: 700; color: var(--navy); text-underline-offset: 4px; }
+.src:hover { color: var(--navy-2); }
+.soon {
+  margin-top: 56px; padding: 32px;
+  background: var(--tint); border: 2px dashed var(--navy-2); border-radius: 16px;
+}
+.soon h2 { margin: 8px 0 10px; font: 600 1.5rem/1.2 var(--display); color: var(--navy); }
+.soon p:last-child { margin-bottom: 0; max-width: 60ch; }
+.note { margin-top: 28px; max-width: 70ch; }
+@media (max-width: 720px) {
+  .item { grid-template-columns: 1fr; }
+}
+
+/* ---------- Soluções (página) ---------- */
+.service { padding: 40px 0; border-top: 2px solid var(--navy); display: grid; gap: 24px 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.service h2 { margin: 0; font: 600 clamp(1.6rem, 3vw, 2.4rem)/1.05 var(--display); color: var(--navy); }
+.service .sub { margin: 14px 0 0; max-width: 30ch; font: 400 clamp(1.15rem, 2vw, 1.4rem)/1.35 var(--display); }
+.service .cta-line { margin: 20px 0 16px; font-weight: 700; color: var(--navy); }
+@media (max-width: 760px) { .service { grid-template-columns: 1fr; } }
+
+/* ---------- Formulário ---------- */
+.split { display: grid; gap: clamp(32px, 6vw, 80px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+.field { margin-bottom: 20px; }
+label { display: block; margin-bottom: 6px; font-weight: 700; font-size: .95rem; color: var(--navy); }
+input, textarea, select {
+  width: 100%; padding: 13px 14px;
+  background: #fff; color: var(--graphite);
+  border: 2px solid #9AA4C8; border-radius: 12px;
+  font: inherit;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 0; border-color: var(--navy); }
+textarea { min-height: 150px; resize: vertical; }
+.error { min-height: 1.3em; margin: 4px 0 0; color: #A8231B; font-size: .9rem; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #A8231B; }
+.status { margin-top: 18px; padding: 14px 16px; background: var(--tint); border-left: 5px solid var(--navy); }
+.contact-list { list-style: none; padding: 0; margin: 28px 0 0; }
+.contact-list li { padding: 14px 0; border-top: 1px solid var(--line); }
+.contact-list b { display: block; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--navy-2); }
+
+/* ---------- Faixa de chamada ---------- */
+.cta-band { background: var(--navy); padding: clamp(48px, 7vw, 88px) var(--gutter); }
+.cta-band .wrap { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+.cta-band .h2 { margin: 0; max-width: 20ch; font-size: clamp(1.7rem, 3.6vw, 2.8rem); }
+
+/* ---------- Rodapé ---------- */
+.site-footer { background: var(--ink); padding: 56px var(--gutter) 28px; }
+.footer-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; gap: 36px 48px;
+  grid-template-columns: 1.3fr 1fr 1fr;
+}
+@media (min-width: 761px) { .footer-grid.com-redes { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
+.redes a { margin-right: 20px; font-weight: 700; color: var(--navy); text-underline-offset: 4px; }
+.redes a:hover { color: var(--navy-2); }
+.lockup { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.lockup b { font: 800 2.6rem/1 var(--display); }
+.lockup i {
+  border-left: 1px solid rgba(255, 255, 255, .6); padding-left: 14px;
+  font: 300 1.35rem/1.1 var(--serif); font-style: normal;
+}
+.site-footer h3 {
+  margin-bottom: 12px;
+  font: 600 .8rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--on-dark-soft);
+}
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: 8px; }
+.site-footer a { text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .3); }
+.site-footer a:hover { border-color: #fff; }
+.site-footer p { margin-bottom: 8px; color: var(--on-dark-soft); }
+.copy { max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .85rem; color: var(--on-dark-soft); }
+
+/* ---------- Movimento (uma entrada só, respeitando preferências) ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+.rise { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 100ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  * { transition: none !important; }
+}
+
+/* =========================================================
+   Submenus do cabeçalho (dropdown). Inspirado no menu da Asimov:
+   seta "›" que gira 90° e painel com as subseções. A lista de links vem de SUBS em js/site.js.
+   ========================================================= */
+[id] { scroll-margin-top: 96px; }   /* os links de âncora não ficam atrás do cabeçalho */
+
+.nav-item { position: relative; display: flex; align-items: center; }
+.nav .nav-item > a { padding-right: 2px; }
+.chev {
+  display: grid; place-items: center;
+  padding: 8px 8px 8px 2px;
+  background: none; border: 0; border-radius: 8px;
+  color: var(--navy); cursor: pointer;
+}
+.chev svg { transition: transform .2s; }
+.nav-item.open .chev svg { transform: rotate(90deg); }
+
+.submenu { list-style: none; margin: 0; padding: 8px; }
+.nav .submenu a {
+  display: block; padding: 10px 12px;
+  border: 0; border-radius: 10px;
+  font-weight: 600; font-size: 1rem; line-height: 1.25;
+  color: var(--navy);
+  white-space: normal; /* anula o nowrap de ".nav a": as descrições longas quebram dentro do painel */
+}
+.nav .submenu a:hover { background: var(--tint); border: 0; }
+.nav .submenu small {
+  display: block; margin-top: 3px;
+  font-weight: 400; font-size: .85rem; line-height: 1.35; color: #4a4f63;
+}
+
+@media (min-width: 961px) {
+  .submenu {
+    position: absolute; top: 100%; left: -12px; z-index: 60;
+    width: max-content; min-width: 250px; max-width: 340px;
+    margin-top: 10px;
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(15, 23, 54, .16);
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+  }
+  .submenu::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; } /* ponte para o mouse não "cair" */
+  .nav-item:hover .submenu, .nav-item:focus-within .submenu, .nav-item.open .submenu {
+    opacity: 1; visibility: visible; transform: none;
+  }
+  .nav-item:hover .chev svg, .nav-item:focus-within .chev svg { transform: rotate(90deg); }
+}
+
+@media (max-width: 960px) {
+  .nav-item { flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  .nav .nav-item > a { flex: 1; border-bottom: 0; padding-right: 0; }
+  .chev { padding: 14px 6px; }
+  .submenu { display: none; flex-basis: 100%; padding: 0 0 10px 12px; }
+  .nav-item.open .submenu { display: block; }
+  .nav .submenu a { padding: 10px 8px; }
+}
+
+@media (max-width: 960px) {
+  .nav { max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; }
+}
+
+/* =========================================================
+   Cabeçalho camaleão. Ao rolar, a pílula acompanha o fundo que está atrás dela (JS: classe on-light):
+   - sobre fundo escuro: pílula branca, texto azul-marinho, logo colorida (padrão);
+   - sobre fundo claro: pílula azul-marinho, texto branco, logo negativa (assets/logo-negativa.png).
+   ========================================================= */
+.site-header::after {
+  transition: opacity .25s cubic-bezier(.16, 1, .3, 1),
+              top .3s cubic-bezier(.77, 0, .175, 1), bottom .3s cubic-bezier(.77, 0, .175, 1),
+              left .3s cubic-bezier(.77, 0, .175, 1), right .3s cubic-bezier(.77, 0, .175, 1),
+              border-radius .3s cubic-bezier(.77, 0, .175, 1),
+              background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.brand { position: relative; }
+.brand .logo-pos, .brand .logo-neg { transition: opacity .3s ease; }
+.brand .logo-neg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.site-header.on-light .logo-pos { opacity: 0; }
+.site-header.on-light .logo-neg { opacity: 1; }
+
+.nav a, .chev, .menu-btn { transition: color .3s ease, border-color .3s ease, background-color .3s ease; }
+
+.site-header.is-scrolled.on-light::after {
+  background: rgba(33, 50, 102, .94);
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: 0 12px 36px rgba(15, 23, 54, .35);
+}
+.site-header.on-light .menu-btn { color: #fff; border-color: #fff; }
+
+@media (min-width: 961px) {
+  .site-header.on-light .nav > a:not(.btn),
+  .site-header.on-light .nav .nav-item > a,
+  .site-header.on-light .chev { color: #fff; }
+  .site-header.on-light .nav a:hover { border-color: rgba(255, 255, 255, .55); }
+  .site-header.on-light .nav a[aria-current="page"] { border-color: #fff; }
+  .site-header.on-light .nav a.btn { background: #fff; color: var(--navy); border-color: #fff; }
+  .site-header.on-light .nav a.btn:hover { background: transparent; color: #fff; }
+}
+
+/* Itens do menu nunca quebram de linha; em telas médias o espaçamento diminui para caber. */
+.nav a { white-space: nowrap; }
+@media (min-width: 1101px) and (max-width: 1200px) {
+  .site-header .bar { gap: 12px; }
+  .nav a { padding: 10px 8px; }
+  .nav a.btn { padding: 10px 16px; margin-left: 4px; }
+}
+.brand { flex-shrink: 0; }
+
+/* Página Sobre: os rótulos das seções (Quem somos, Missão, Visão, Valores) ficam maiores
+   e os títulos abaixo deles um pouco menores, para os dois pesarem parecido. */
+body[data-page="sobre"] .section .eyebrow {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 700; margin-bottom: 12px;
+}
+body[data-page="sobre"] .section .h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 20px;
+}
+
+/* =========================================================
+   Cor de destaque (terceira cor) e chamada para ação na seção Soluções.
+   Âmbar #FFA51E, o mesmo da seta da ilustração da home. Texto sobre ele sempre em azul-marinho
+   (contraste 6,2:1; texto branco sobre âmbar NÃO passa). Decisão de 15/11/2026; aplicação em outros
+   botões fica para a entrega "Cor de destaque" (BL-020).
+   ========================================================= */
+:root { --accent: #FFA51E; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+.btn.accent:hover { background: transparent; color: var(--accent); }
+
+.cta-box {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 20px 32px; margin-top: 40px;
+  padding: 28px clamp(20px, 3vw, 36px);
+  background: var(--navy); color: #fff; border-radius: 16px;
+}
+.cta-box-text {
+  margin: 0; max-width: 28ch;
+  font: 600 clamp(1.25rem, 2.4vw, 1.75rem)/1.2 var(--display); letter-spacing: -.02em;
+}
+
+/* =========================================================
+   Formulário: consentimento, avisos e mensagens de estado; página de política de privacidade.
+   ========================================================= */
+.check { display: flex; align-items: flex-start; gap: 12px; margin: 0; font-weight: 400; font-size: .95rem; line-height: 1.5; color: var(--graphite); cursor: pointer; }
+.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; padding: 0; border-radius: 4px; accent-color: var(--navy); }
+.check a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }
+
+.aviso-prototipo {
+  margin: 0 0 16px; padding: 12px 14px;
+  background: #FFF4DD; border: 1px dashed var(--accent); border-radius: 12px;
+  font-size: .95rem; line-height: 1.45;
+}
+.status.erro { background: #FDECEA; border-left-color: #A8231B; }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+.legal { max-width: 70ch; }
+.legal h2 { margin: 36px 0 8px; font: 600 1.3rem/1.25 var(--display); letter-spacing: -.02em; color: var(--navy); }
+.legal p, .legal li { margin: 0 0 12px; }
+.rascunho {
+  margin: 0 0 32px; padding: 16px 18px;
+  background: #FFF4DD; border: 1px dashed var(--accent); border-radius: 12px; line-height: 1.5;
+}
+mark.pendente { background: #FFE2A8; color: var(--graphite); padding: 0 4px; border-radius: 4px; }
+
+/* Pop-up (janela <dialog>) da política de privacidade na página de contato */
+.modal {
+  position: relative; padding: 28px clamp(20px, 4vw, 32px) 24px;
+  width: min(560px, calc(100vw - 32px)); border: 0; border-radius: 16px;
+  background: var(--white); color: var(--graphite);
+  box-shadow: 0 24px 60px rgba(15, 23, 54, .35);
+}
+.modal::backdrop { background: rgba(15, 23, 54, .6); }
+.modal h2 { margin: 0 36px 14px 0; font: 600 1.5rem/1.2 var(--display); letter-spacing: -.02em; color: var(--navy); }
+.modal p { margin: 0 0 22px; line-height: 1.6; }
+.modal p a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }
+.modal-x {
+  position: absolute; top: 12px; right: 12px; width: 40px; height: 40px;
+  display: grid; place-items: center; padding: 0 0 3px;
+  background: transparent; border: 0; border-radius: 999px;
+  font: 400 1.9rem/1 var(--display); color: var(--navy); cursor: pointer;
+}
+.modal-x:hover { background: var(--tint); }
+
+/* =========================================================
+   Âmbar (terceira cor), usos decididos em 15/11/2026:
+   - ao passar o mouse nos itens do menu (sublinhado; no cabeçalho azul, o texto também);
+   - botão "Solicitar proposta" do cabeçalho em âmbar quando o fundo do cabeçalho é branco
+     (barra do topo e pílula branca); sobre a pílula azul ele continua branco;
+   - caixa "Quer conversar sobre a gestão da sua empresa?" da home com fundo âmbar e botão branco.
+   Texto sobre âmbar é sempre azul-marinho (6,2:1). Âmbar como texto sobre branco NÃO passa (1,8:1).
+   ========================================================= */
+.nav > a:not(.btn):hover, .nav .nav-item > a:hover { border-color: var(--accent-dark); }
+.nav .submenu a:hover { box-shadow: inset 3px 0 0 var(--accent-dark); }
+
+.site-header .nav a.btn { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+.site-header .nav a.btn:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+@media (min-width: 961px) {
+  .site-header.on-light .nav > a:not(.btn):hover,
+  .site-header.on-light .nav .nav-item > a:hover { color: #fff; border-color: var(--accent-dark); }
+}
+
+.cta-box { background: var(--accent); color: var(--navy); }
+.btn.on-amber { background: #fff; border-color: #fff; color: var(--navy); }
+.btn.on-amber:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* =========================================================
+   Âmbar escuro (15/11/2026): onde o âmbar era combinado com azul-marinho (botão do cabeçalho,
+   caixa de chamada da home, .btn.accent), passa a ser um laranja queimado com texto BRANCO
+   (contraste 5,0:1). O âmbar claro #FFA51E fica só para detalhes sobre azul (hover do menu).
+   Para ajustar o tom, mude só --accent-dark.
+   ========================================================= */
+:root { --accent-dark: #B45309; --accent-darker: #8F3F06; }
+.btn.accent { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.btn.accent:hover { background: transparent; color: var(--accent-dark); }
+.site-header .nav a.btn { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.site-header .nav a.btn:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cta-box { background: var(--accent-dark); color: #fff; }
+
+/* Mais laranja queimado (15/11/2026): "Ver →" das frentes de Soluções. */
+.row .go { color: var(--accent-dark); }
+
+/* 15/11/2026: sublinhado e barra do submenu em laranja queimado (no cabeçalho azul o texto continua branco:
+   laranja queimado sobre azul-marinho só tem contraste 2,4). Botão "Conheça a nossa equipe" do topo:
+   no hover fica branco, com contorno e letras em laranja queimado. */
+.hero-side .btn-row .btn:hover { background: #fff; border-color: var(--accent-dark); color: var(--accent-dark); }
+
+/* 15/11/2026: título de cada frente de Soluções (home) fica laranja queimado ao passar o mouse na linha. */
+.row:hover h3 { color: var(--accent-dark); }
+
+/* Página Sobre, laranja queimado (validado em 15/11/2026): S1 rótulos das seções; S2 barra à esquerda das
+   frases de destaque; S3 linha de baixo, losango e texto de cada valor ao passar o mouse. */
+body[data-page="sobre"] .section .eyebrow { color: var(--accent-dark); }
+body[data-page="sobre"] .statement { border-left: 4px solid var(--accent-dark); padding-left: 20px; }
+body[data-page="sobre"] .values.grid-values li { transition: color .2s, border-color .2s; }
+body[data-page="sobre"] .values.grid-values li::before { transition: background .2s; }
+body[data-page="sobre"] .values.grid-values li:hover { color: var(--accent-dark); border-bottom-color: var(--accent-dark); }
+body[data-page="sobre"] .values.grid-values li:hover::before { background: var(--accent-dark); }
+
+/* Página Soluções (validado em 15/11/2026): L1 (revisto): sublinhado laranja queimado sob o título da solução ao passar o mouse, e botão "Fale com a gente" de cada solução em laranja queimado;
+   L2 item do dropdown que corresponde à âncora atual fica com a barra à esquerda em laranja queimado. */
+.nav .submenu a[aria-current="location"] { box-shadow: inset 3px 0 0 var(--accent-dark); font-weight: 700; }
+
+.service h2 { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 8px; transition: text-decoration-color .2s; }
+.service:hover h2 { text-decoration-color: var(--accent-dark); }
+.service .btn { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.service .btn:hover { background: #fff; border-color: var(--accent-dark); color: var(--accent-dark); }
+
+/* Botão "Solicitar proposta" do cabeçalho quando a pílula está azul (on-light): fundo branco, contorno e letras
+   em laranja queimado; no hover inverte (fundo laranja queimado, letras brancas). */
+@media (min-width: 961px) {
+  .site-header.on-light .nav a.btn { background: #fff; border-color: var(--accent-dark); color: var(--accent-dark); }
+  .site-header.on-light .nav a.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+}
+
+/* Radar de Gestão, laranja queimado (validado em 15/11/2026): botões de filtro no hover (fundo laranja queimado,
+   letras brancas), título da reportagem no hover e link "Ler na fonte" no hover. */
+body[data-page="radar"] .chip:hover,
+body[data-page="radar"] .chip[aria-pressed="true"]:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+body[data-page="radar"] .item h3 { transition: color .2s; }
+body[data-page="radar"] .item h3:hover { color: var(--accent-dark); }
+body[data-page="radar"] .src:hover { color: var(--accent-dark); }
+
+/* Equipe (validado em 15/11/2026): o "Sobre" de cada pessoa é laranja queimado; no hover volta ao azul. */
+.about summary { color: var(--accent-dark); transition: color .2s; }
+.about summary:hover { color: var(--navy); }
+
+/* Contato: bloco "Dados de contato" (endereço, telefone e mapa) acima de "Outras formas de falar" */
+#contato-dados { margin-bottom: 40px; }
+#contato-dados .contact-list { margin-top: 16px; }
+.mapa { margin-top: 12px; }
+.mapa iframe { display: block; width: 100%; height: 260px; border: 0; border-radius: 16px; background: var(--tint); }
+.mapa .src { display: inline-block; margin-top: 10px; }
+
+/* Contato (validado em 15/11/2026): "Dados de contato" em maiúsculas e os itens (Telefone, E-mail, Redes sociais)
+   em minúsculas; ícone do Instagram ao lado do nome; links de telefone, e-mail e Instagram em laranja queimado no hover. */
+body[data-page="contato"] #contato-dados .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; margin-bottom: 0; }
+body[data-page="contato"] #contato-dados .contact-list { margin-top: 12px; }
+body[data-page="contato"] .contact-list b { text-transform: none; letter-spacing: 0; font-size: .95rem; font-weight: 600; }
+body[data-page="contato"] .contact-list a { text-underline-offset: 4px; transition: color .2s; }
+body[data-page="contato"] .contact-list a:hover,
+body[data-page="contato"] .redes a:hover { color: var(--accent-dark); }
+.redes a { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Contato: "Endereço" é uma seção própria, com título em maiúsculas e linha abaixo, como "Dados de contato". */
+body[data-page="contato"] #contato-endereco { margin-top: 40px; }
+body[data-page="contato"] #contato-endereco .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; margin-bottom: 0; }
+body[data-page="contato"] #contato-endereco .contact-list { margin-top: 12px; }
+
+/* Vídeo da home (15/11/2026): miniatura vertical abaixo do botão "Conheça a nossa equipe" do topo (fundo azul),
+   com contorno branco e "Clique aqui" em branco; o clique abre o vídeo em pop-up e ele já começa a tocar. */
+.hero-video { margin-top: 24px; }
+.video-thumb {
+  position: relative; display: block; width: min(200px, 60vw); padding: 0; cursor: pointer;
+  aspect-ratio: 9 / 16; overflow: hidden;
+  background: #000; border: 3px solid #fff; border-radius: 16px;
+}
+.video-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-thumb::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 54, .85) 0%, rgba(15, 23, 54, 0) 45%);
+}
+.video-play {
+  position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 64px; height: 64px; padding-left: 4px;
+  color: #fff; background: rgba(15, 23, 54, .55); border: 3px solid #fff; border-radius: 50%;
+}
+.video-cta {
+  position: absolute; z-index: 1; left: 0; right: 0; bottom: 14px; text-align: center;
+  font: 700 1.05rem/1 var(--display); color: #fff;
+}
+.video-thumb:hover .video-play, .video-thumb:focus-visible .video-play { background: rgba(15, 23, 54, .85); }
+.video-thumb:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.modal-video { width: fit-content; max-width: calc(100vw - 32px); padding: 0; background: #000; overflow: hidden; }
+.modal-video video { display: block; width: auto; max-width: calc(100vw - 32px); max-height: 88vh; }
+.modal-video .modal-x { z-index: 1; top: 8px; right: 8px; color: #fff; background: rgba(15, 23, 54, .65); }
+.modal-video .modal-x:hover { background: var(--navy); }
+
+/* Início: animação à esquerda e, à direita, o vídeo com o botão "Conheça a nossa equipe" embaixo (computador);
+   em telas menores: animação, vídeo e botão, um abaixo do outro. */
+.hero-side { margin-top: clamp(20px, 3vw, 36px); }
+.hero-side .hero-video { margin-top: 0; }
+.hero-side .btn-row { margin-top: 20px; }
+@media (min-width: 961px) {
+  .hero-media { display: flex; align-items: center; justify-content: flex-start; gap: clamp(32px, 4vw, 56px); margin-top: clamp(20px, 3vw, 36px); }
+  .hero-media .hero-visual { flex: 0 1 480px; min-width: 0; margin-top: 0; }
+  .hero-media .hero-side { margin-top: 0; }
+  .hero-media .hero-visual .resultado-visual { margin-left: 0; }
+  .hero-side { flex: none; }
+}
+
+/* Pop-up do vídeo: a janela tem exatamente o tamanho do vídeo (9:16), sem sobra preta. */
+.modal-video video {
+  display: block; width: auto; max-width: none;
+  aspect-ratio: 9 / 16; height: min(88vh, calc((100vw - 32px) * 16 / 9));
+}
+
+/* Frase de destaque no texto de abertura da home: em branco, para se destacar do restante. */
+.hero .lede strong { color: #fff; }
+
+/* Subtítulo do topo da home (o antigo título): logo abaixo do título, antes do texto de abertura. */
+.hero-sub { margin: 14px 0 0; font: 600 clamp(1.2rem, 2.4vw, 1.6rem)/1.25 var(--display); letter-spacing: -.02em; color: #fff; }
+.hero-sub + .lede { margin-top: 16px; }
+
+/* Início: seção "Você reconhece algum destes sinais?" (15/11/2026). Texto próprio, validado em chat.
+   Computador: título e foto à esquerda, sinais e caixa de chamada à direita. Celular: título, sinais, caixa e foto. */
+.sinais-grid {
+  display: grid; gap: 28px clamp(32px, 5vw, 64px); align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-areas: "head lista" "foto lista";
+}
+.sinais-head { grid-area: head; }
+.sinais-foto { grid-area: foto; }
+.sinais-lista { grid-area: lista; }
+.sinais-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--tint); }
+.sinais { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
+.sinal {
+  display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; cursor: pointer;
+  background: #fff; border: 2px solid var(--line); border-radius: 12px;
+  transition: border-color .2s, background .2s;
+}
+.sinal:hover { border-color: var(--accent-dark); }
+.sinal:has(input:checked) { border-color: var(--accent-dark); background: var(--tint); }
+.sinal input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--accent-dark); cursor: pointer; }
+.sinal input:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+.sinal b { display: block; font: 600 1.1rem/1.3 var(--display); color: var(--navy); }
+.sinal small { display: block; margin-top: 4px; font-size: .95rem; line-height: 1.5; color: var(--graphite); }
+.sinais-contagem { margin: 16px 0 0; font-weight: 600; color: var(--navy); }
+.sinais-lista .cta-box { margin-top: 16px; }
+@media (max-width: 960px) {
+  .sinais-grid { grid-template-columns: 1fr; grid-template-areas: "head" "lista" "foto"; }
+}
+
+/* Sinais (15/11/2026): pergunta maior e descrição menor, em tamanhos fixos (iguais no computador e no celular). */
+#sinais .sinais-head .h2 { font-size: 2.5rem; line-height: 1.1; }
+#sinais .sinais-head .statement { font-size: 1.35rem; line-height: 1.45; }
+
+/* Sinais: a contagem fica dentro da faixa laranja; no computador a base da faixa fica alinhada com a base da foto
+   (a foto se estica para ocupar a altura da coluna dos sinais). */
+.sinais-contagem { margin: 0 0 8px; font-size: .95rem; font-weight: 600; color: #fff; }
+.sinais-lista .cta-box { margin-top: 16px; }
+@media (min-width: 961px) {
+  .sinais-grid { align-items: stretch; grid-template-rows: auto 1fr; }
+  .sinais-foto { min-height: 260px; }
+  .sinais-foto img { height: 100%; aspect-ratio: auto; }
+}
+
+/* Início, só no celular (15/11/2026): Soluções, Trabalhos entregues e Radar viram título + botão que abre a página. */
+.so-celular { display: none; }
+@media (max-width: 760px) {
+  .so-celular { display: flex; }
+  .rows[data-render="solucoes-rows"] { display: none; }
+}
+
+/* Celular/tablet (até 960 px desde 26/11/2026; antes, até 1100 px), laranja queimado igual ao computador (15/11/2026):
+   o botão "Menu" faz o papel do "Solicitar proposta": laranja queimado com letras brancas na pílula branca;
+   na pílula azul fica branco com contorno e letras laranja queimado; aberto/pressionado inverte.
+   Dentro do menu: linha e barra laranja queimada ao tocar nos itens, e a seta do submenu aberto. */
+@media (max-width: 960px) {
+  .menu-btn { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+  .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .site-header.on-light .menu-btn { background: #fff; border-color: var(--accent-dark); color: var(--accent-dark); }
+  .site-header.on-light .menu-btn:hover,
+  .site-header.on-light .menu-btn[aria-expanded="true"] { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+  .nav > a:not(.btn):active, .nav .nav-item > a:active { border-color: var(--accent-dark); }
+  .nav .submenu a:active { box-shadow: inset 3px 0 0 var(--accent-dark); }
+  .nav-item.open .chev { color: var(--accent-dark); }
+}
+
+/* Rodapé: ícone do Instagram ao lado do nome, como na página de Contato. */
+.site-footer .ico-rede { margin-right: 8px; vertical-align: -3px; }
+
+/* Início (15/11/2026): rótulos pequenos acima dos títulos removidos; em "Como trabalhamos" o título sobe,
+   ficando mais perto do topo da faixa escura. */
+.etapas-secao { padding-top: clamp(32px, 4.5vw, 56px); }
+
+/* Sinais: no celular/tablet (até 960 px, layout de uma coluna) a foto não aparece (pedido de 15/11/2026). */
+@media (max-width: 960px) {
+  .sinais-foto { display: none; }
+}
+
+/* Início, Radar no celular (15/11/2026): título pequeno e as 3 notícias mais recentes em cartões compactos,
+   com o botão "Abrir o Radar de Gestão" logo abaixo. No computador continuam as mesmas 3 notícias, em cartões normais. */
+@media (max-width: 760px) {
+  #radar-home { padding-top: 40px; padding-bottom: 40px; }
+  #radar-home .h2 { font-size: 1.35rem; margin-bottom: 14px; }
+  #radar-home .grid { gap: 10px; }
+  #radar-home .tile { padding: 14px 16px; }
+  #radar-home .tile .tag { font-size: .7rem; }
+  #radar-home .tile h3 { margin: 6px 0 4px; font-size: 1.05rem; line-height: 1.25; }
+  #radar-home .tile .meta { margin: 0; font-size: .8rem; }
+  #radar-home .btn-row { margin-top: 18px; }
+}
+
+/* Início, celular (15/11/2026): Radar e Trabalhos entregues só com o título de cada item, menor que o título da seção
+   (rótulo, resumo, resultado, cliente e fonte ficam escondidos; no computador continua tudo). */
+@media (max-width: 760px) {
+  #radar-home .tile .tag, #radar-home .tile .meta,
+  #projetos-home .tile > :not(h3) { display: none; }
+  #radar-home .tile, #projetos-home .tile { padding: 12px 16px; }
+  #radar-home .tile h3, #projetos-home .tile h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+  #projetos-home { padding-top: 40px; padding-bottom: 40px; }
+  #projetos-home .h2 { font-size: 1.35rem; margin-bottom: 14px; }
+  #projetos-home .btn-row { margin-top: 18px; }
+}
+
+/* Miniatura do vídeo (15/11/2026): imagem achatada só com a área das pessoas (capa-miniatura.jpg, recorte da capa),
+   contorno branco na moldura e o "Assista" em branco logo abaixo dela. */
+.video-thumb { aspect-ratio: auto; overflow: visible; background: none; border: 0; border-radius: 0; width: min(280px, 80vw); text-align: center; }
+.video-thumb::after { content: none; }
+.video-frame { position: relative; display: block; overflow: hidden; background: #000; border: 3px solid #fff; border-radius: 16px; }
+.video-frame img { display: block; width: 100%; height: auto; }
+.video-frame .video-play { width: 56px; height: 56px; }
+.video-cta { position: static; display: block; margin-top: 8px; text-align: center; font: 700 1rem/1.2 var(--display); color: #fff; }
+.video-thumb:hover .video-play, .video-thumb:focus-visible .video-play { background: rgba(15, 23, 54, .85); }
+
+/* Vídeo (15/11/2026): sem o "Assista"; no computador a miniatura fica na mesma linha de centro da animação e o botão
+   "Conheça a nossa equipe" fica pendurado embaixo dela, centralizado (não desloca a miniatura). */
+.hero-side .btn-row { justify-content: center; }
+.hero-side { display: flex; flex-direction: column; align-items: center; }
+@media (min-width: 961px) {
+  .hero-media { padding-bottom: 76px; }
+  .hero-side { position: relative; }
+  .hero-side .btn-row { position: absolute; top: 100%; left: 0; right: 0; margin-top: 20px; }
+}
+
+/* 17/11/2026: Valores (página Sobre) na mesma disposição de Missão e Visão (rótulo à esquerda, conteúdo à direita)
+   e com fonte maior. Para voltar ao layout anterior: apague este bloco e restaure a seção #valores em sobre.html
+   (voltava a ser um bloco único, com a lista em grade abaixo do título). */
+body[data-page="sobre"] #valores .values.grid-values { grid-template-columns: 1fr; gap: 0; }
+body[data-page="sobre"] #valores .values.grid-values li {
+  gap: .6em; padding: 20px 0;
+  font-size: clamp(1.55rem, 3vw, 2.3rem); font-weight: 600; line-height: 1.25; letter-spacing: -.025em;
+}
+body[data-page="sobre"] #valores .values.grid-values li:first-child { padding-top: 0; }
+body[data-page="sobre"] #valores .values.grid-values li::before { width: 12px; height: 12px; margin-top: .42em; }
+
+/* 22/11/2026: cabeçalhos das páginas Sobre, Soluções, Projetos, Radar de Gestão, Equipe e Contato com uma foto à direita, que
+   se dissolve no azul do site. As fotos são só imagem (assets/img/faculdade-palhoca.webp, solucoes-capa.webp, projetos-capa.webp,
+   radar-capa.webp, equipe-capa.webp e contato-capa.webp); título e textos continuam em HTML. Cada página define em variáveis a
+   sua foto (--foto), o enquadramento (--foto-pos), a largura da área da foto (--foto-w) e onde a transição termina (--foto-fade).
+   Para voltar ao cabeçalho liso: apague este bloco e os blocos "Radar de Gestão", "Equipe" e "Contato" logo abaixo. */
+body[data-page="sobre"] { --foto: url("../assets/img/faculdade-palhoca.webp"); --foto-pos: center 38%; }
+body[data-page="solucoes"] { --foto: url("../assets/img/solucoes-capa.webp"); --foto-pos: center 50%; --foto-w: min(48%, 680px); }
+body[data-page="projetos"] { --foto: url("../assets/img/projetos-capa.webp"); --foto-pos: center 40%; --foto-w: min(52%, 740px); --foto-fade: 46%; }
+body[data-page="radar"] { --foto: url("../assets/img/radar-capa.webp"); --foto-pos: center 30%; --foto-w: min(48%, 680px); --foto-fade: 50%; }
+body[data-page="equipe"] { --foto: url("../assets/img/equipe-capa.webp"); --foto-pos: center 25%; --foto-w: min(56%, 780px); --foto-fade: 34%; }
+body[data-page="contato"] { --foto: url("../assets/img/contato-capa.webp"); --foto-pos: center 30%; --foto-w: min(54%, 760px); --foto-fade: 32%; }
+body[data-page="sobre"] .page-head,
+body[data-page="solucoes"] .page-head,
+body[data-page="projetos"] .page-head,
+body[data-page="radar"] .page-head,
+body[data-page="equipe"] .page-head,
+body[data-page="contato"] .page-head { position: relative; overflow: hidden; }
+body[data-page="sobre"] .page-head::before,
+body[data-page="solucoes"] .page-head::before,
+body[data-page="projetos"] .page-head::before,
+body[data-page="radar"] .page-head::before,
+body[data-page="equipe"] .page-head::before,
+body[data-page="contato"] .page-head::before {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: var(--foto-w, min(56%, 780px));
+  background:
+    linear-gradient(rgba(33, 50, 102, .28), rgba(33, 50, 102, .28)),
+    var(--foto) var(--foto-pos) / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .5) calc(var(--foto-fade, 64%) * .44), #000 var(--foto-fade, 64%));
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .5) calc(var(--foto-fade, 64%) * .44), #000 var(--foto-fade, 64%));
+}
+body[data-page="sobre"] .page-head .wrap,
+body[data-page="solucoes"] .page-head .wrap,
+body[data-page="projetos"] .page-head .wrap,
+body[data-page="radar"] .page-head .wrap,
+body[data-page="equipe"] .page-head .wrap,
+body[data-page="contato"] .page-head .wrap { position: relative; z-index: 1; }
+body[data-page="sobre"] .page-head .h1,
+body[data-page="solucoes"] .page-head .h1,
+body[data-page="projetos"] .page-head .h1,
+body[data-page="radar"] .page-head .h1,
+body[data-page="equipe"] .page-head .h1,
+body[data-page="contato"] .page-head .h1 { text-shadow: 0 2px 24px rgba(15, 23, 54, .55); }
+@media (max-width: 860px) {
+  body[data-page="sobre"] .page-head::before,
+  body[data-page="solucoes"] .page-head::before,
+  body[data-page="projetos"] .page-head::before,
+  body[data-page="radar"] .page-head::before,
+  body[data-page="equipe"] .page-head::before,
+  body[data-page="contato"] .page-head::before {
+    width: 100%; opacity: .45;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 100%);
+  }
+}
+
+/* 22/11/2026: Radar de Gestão. A faixa azul tem no máximo a altura da de Projetos: o subtítulo quebra antes da área da foto
+   (36 caracteres de largura) e o espaço acima e abaixo do texto é menor. Para voltar: apague este bloco. */
+body[data-page="radar"] .page-head { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(36px, 5vw, 64px); }
+body[data-page="radar"] .page-head .lede { max-width: 36ch; }
+
+/* 22/11/2026: Equipe. Faixa azul estreita, como nas demais páginas (no máximo a altura da de Projetos):
+   menos espaço acima e abaixo do texto. Para voltar: apague este bloco. */
+body[data-page="equipe"] .page-head { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(36px, 5vw, 64px); }
+
+/* 22/11/2026: Contato. Faixa azul estreita, como nas demais páginas (no máximo a altura da de Projetos): menos espaço acima
+   e abaixo do texto e subtítulo mais curto na largura (36 caracteres), deixando a direita livre para a foto.
+   Para voltar: apague este bloco. */
+body[data-page="contato"] .page-head { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(36px, 5vw, 64px); }
+body[data-page="contato"] .page-head .lede { max-width: 36ch; }
+
+/* 22/11/2026: Soluções e Projetos. Faixa azul na altura da do Sobre (cerca de 360 px no computador): menos espaço
+   acima e abaixo do texto, como no Radar, na Equipe e em Contato. Para voltar: apague este bloco. */
+body[data-page="solucoes"] .page-head,
+body[data-page="projetos"] .page-head { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(36px, 5vw, 64px); }
+
+/* Início (22/11/2026): faixa azul compacta (rótulo, título, subtítulo, resumo e a animação ao lado, sem botões) e, logo abaixo,
+   a seção "Quem somos": texto maior à esquerda e, à direita, o vídeo com o botão "Conheça a nossa equipe" embaixo
+   (fundo azul da marca e letra branca, porque agora fica fora da faixa azul). Só afeta as classes hero-compacto e quem-home.
+   Para voltar à home anterior: veja site-fmp-backup-home-v1/ (index.html e styles.css) e apague este bloco. */
+.hero-compacto { padding: clamp(20px, 2.4vw, 32px) var(--gutter); }
+.hero-compacto-grid { display: grid; gap: clamp(20px, 4vw, 48px); align-items: center; }
+.hero-compacto .eyebrow { margin: 0 0 12px; }
+.hero-compacto .h1 { font-size: clamp(1.9rem, 3.6vw, 3rem); max-width: 22ch; }
+.hero-compacto .hero-sub { margin-top: 14px; font-size: clamp(1.1rem, 1.9vw, 1.4rem); }
+.hero-compacto .hero-resumo { margin: 12px 0 0; max-width: 54ch; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.55; color: var(--on-dark-soft); }
+.hero-compacto .hero-visual { margin: 0; }
+.hero-compacto .hero-visual .resultado-visual { max-width: 380px; margin: 0; }
+@media (min-width: 961px) {
+  .hero-compacto-grid { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); }
+  .hero-compacto .hero-visual .resultado-visual { max-width: 520px; margin: 0; }
+}
+@media (max-width: 960px) {
+  .hero-compacto .hero-visual .resultado-visual { max-width: 300px; }
+}
+
+.quem-home-grid { display: grid; gap: clamp(28px, 5vw, 72px); align-items: start; }
+@media (min-width: 861px) {
+  .quem-home-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+}
+.quem-home-texto .h2 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
+.quem-home-texto p { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.65; max-width: 60ch; margin: 0 0 16px; }
+.quem-home-texto strong { color: var(--navy); }
+.quem-home-lado { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.quem-home-lado .btn-row { justify-content: center; margin-top: 0; }
+.quem-home-video .video-thumb { width: min(460px, 100%); }
+.quem-home-video .video-frame { border-color: var(--navy); box-shadow: 0 18px 40px rgba(15, 23, 54, .18); }
+
+/* Vídeo novo (23/11/2026): o vídeo da home agora é horizontal (16:9, 1280×720), não mais vertical (9:16).
+   O pop-up passa a ter a proporção 16:9 (largura de até 960 px, sem passar de 88% da altura da tela) e a miniatura
+   continua sendo a foto das três integrantes (miniatura-equipe.jpg, 640×512, a mesma de antes). O vídeo anterior (vertical, 9:16) foi
+   apagado; só existe no histórico do Git (commits até 83b0645). Para voltar à proporção vertical, restaure os arquivos
+   desse commit em assets/video/ e apague este bloco. */
+.modal-video video {
+  aspect-ratio: 16 / 9; height: auto;
+  width: min(960px, calc(100vw - 32px), calc(88vh * 16 / 9));
+}
+
+/* 26/11/2026: menu completo a partir de 961 px (antes, só acima de 1100 px). Em telas widescreen com escala do Windows
+   ou zoom do navegador (largura útil entre 961 e 1100 px), o site mostrava o botão "Menu" como no celular.
+   Nessa faixa o menu fica mais compacto (logo, letra e espaçamentos menores) para caber em uma linha.
+   Para voltar ao comportamento anterior: apague este bloco e, só nos 8 blocos do menu, troque 960px por 1100px e 961px
+   por 1101px: os 4 de "max-width" com .menu-btn/.nav/.nav-item/.submenu (incluindo o "Celular/tablet ... laranja queimado")
+   e os 4 de "min-width" com .submenu e .site-header.on-light. Os demais 960/961 do arquivo são de outras seções. */
+@media (min-width: 961px) and (max-width: 1100px) {
+  .site-header .bar { gap: 10px; }
+  .brand img { height: 36px; }
+  .nav { gap: 0; }
+  .nav a { padding: 10px 6px; font-size: .94rem; }
+  .nav a.btn { padding: 9px 13px; margin-left: 4px; }
+  .chev { padding-left: 0; padding-right: 2px; }
+}
+
+/* 28/11/2026: campo armadilha do formulário de contato (pessoas não veem nem preenchem; robôs costumam preencher).
+   Fica fora da tela em vez de display:none, que alguns robôs reconhecem. Para remover: apague este bloco e o
+   <div class="campo-armadilha"> do contato.html. */
+.campo-armadilha { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
